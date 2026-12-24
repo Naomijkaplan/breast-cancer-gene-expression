@@ -82,6 +82,117 @@ Several identified genes are associated with important cellular processes:
 
 These findings provide starting points for investigating molecular differences between breast cancer and normal breast tissue.
 
+## Part II: Functional Gene Enrichment Analysis
+
+### Objective
+
+To investigate the biological processes and molecular pathways overrepresented among differentially expressed genes in human breast cancer tissue.
+
+### Gene Identifier Mapping
+
+Gene symbols were mapped to standardized Entrez Gene identifiers using AnnotationDbi and org.Hs.eg.db.
+
+Of the 54,675 original microarray probe sets, 37,390 were successfully mapped to Entrez Gene identifiers.
+
+A single representative probe set was selected per gene based on its highest average expression, resulting in a background population of 17,657 unique genes.
+
+### Functional Enrichment Methodology
+
+- Converted gene symbols to Entrez Gene identifiers.
+- Excluded missing and ambiguous mappings.
+- Selected representative probe sets to avoid counting the same gene repeatedly.
+- Established an experiment-specific background population.
+- Performed Gene Ontology Biological Process enrichment using clusterProfiler.
+- Performed KEGG pathway enrichment.
+- Analyzed upregulated and downregulated gene lists separately.
+- Applied Benjamini-Hochberg multiple testing correction with an adjusted p-value threshold of 0.05.
+
+### Gene Ontology Enrichment Results
+
+| Gene list | Significantly enriched GO terms |
+|---|---:|
+| Upregulated genes | 146 |
+| Downregulated genes | 573 |
+
+#### Upregulated Genes
+
+![GO Upregulated](GO_upregulated_dotplot.png)
+
+Enriched biological processes included chromosome organization, chromosome segregation, nuclear division and cell cycle phase transition.
+
+These findings are consistent with altered proliferation-associated transcription in breast cancer tissue.
+
+#### Downregulated Genes
+
+![GO Downregulated](GO_downregulated_dotplot.png)
+
+Enriched biological processes included fatty acid metabolism, lipid catabolism, carbohydrate metabolism, angiogenesis and blood vessel morphogenesis.
+
+### KEGG Pathway Enrichment Results
+
+#### Upregulated Genes
+
+![KEGG Upregulated](KEGG_upregulated_dotplot.png)
+
+Eight KEGG pathways met the enrichment significance threshold.
+
+#### Downregulated Genes
+
+![KEGG Downregulated](KEGG_downregulated_dotplot.png)
+
+Several significantly enriched pathways were associated with cellular metabolism, including carbon metabolism, the citrate cycle, fatty acid degradation and pyruvate metabolism.
+
+Additional enriched pathways included focal adhesion, AMPK signalling, FoxO signalling and PPAR signalling.
+
+### Focused Analysis of the TCA Cycle
+
+![TCA Cycle-Associated Genes](TCA_cycle_gene_expression.png)
+
+Sixteen downregulated genes were associated with the KEGG citrate cycle pathway.
+
+Selected examples include:
+
+- CS: Citrate synthase
+- ACO2: Mitochondrial aconitase
+- IDH3A: Isocitrate dehydrogenase subunit
+- SDHB and SDHD: Succinate dehydrogenase subunits
+- PDHA1 and DLAT: Pyruvate dehydrogenase complex components
+- PCK1: Cytosolic phosphoenolpyruvate carboxykinase
+
+PCK1 exhibited the largest negative log2 fold change among the selected pathway-associated genes.
+
+### Biological Interpretation
+
+Functional enrichment analysis revealed differences in gene expression associated with cell proliferation, chromosome organization, cellular metabolism and tissue-related processes.
+
+These results are consistent with transcriptional reorganization associated with breast cancer. However, enrichment of a gene set does not establish pathway activation or inhibition.
+
+### Additional Limitations
+
+- Some microarray probe sets could not be mapped to current gene annotations.
+- Representative probe selection may influence gene-level results.
+- Biological annotations and pathway databases may be incomplete.
+- Enriched GO terms can overlap and are not necessarily independent.
+- Bulk tissue expression differences may reflect cellular composition.
+- Gene expression does not directly measure protein abundance, enzyme activity or metabolic flux.
+- Findings require independent experimental validation.
+
+### Additional R Packages
+
+- clusterProfiler
+- org.Hs.eg.db
+- AnnotationDbi
+- enrichplot
+
+### Reproducing the Enrichment Analysis
+
+Run breast_cancer_analysis.R first to generate the differential expression results CSV file.
+
+Then install the required enrichment packages and run functional_enrichment_analysis.R.
+
+KEGG analysis requires an internet connection and results may change as pathway annotations are updated.
+
+
 ## Limitations
 
 - The dataset contains unequal numbers of normal and cancer samples.
